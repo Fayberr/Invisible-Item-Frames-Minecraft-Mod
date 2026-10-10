@@ -72,10 +72,10 @@ public final class InvisibleItemFramesClothScreen {
     private static AbstractConfigListEntry keybind(ConfigEntryBuilder eb) {
         InvisibleItemFramesConfig config = InvisibleItemFramesConfig.get();
         ModifierKeyCode current = ModifierKeyCode.of(
-                InputConstants.Type.KEYSYM.getOrCreate(config.keybindKeyCode),
+                InputConstants.Type.KEYBOARD.getOrCreate(config.keybindKeyCode),
                 Modifier.of(config.keybindAlt, config.keybindControl, config.keybindShift));
         ModifierKeyCode defaultValue = ModifierKeyCode.of(
-                InputConstants.Type.KEYSYM.getOrCreate(342 /* GLFW_KEY_LEFT_ALT */), Modifier.none());
+                InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_LALT), Modifier.none());
 
         return eb.startModifierKeyCodeField(Component.literal("Toggle Keybind"), current)
                 .setAllowMouse(false)

@@ -53,7 +53,7 @@ public class InvisibleItemFramesConfigScreen extends Screen {
 
     private static Component keybindText() {
         InvisibleItemFramesConfig config = InvisibleItemFramesConfig.get();
-        InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(config.keybindKeyCode);
+        InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(config.keybindKeyCode);
         StringBuilder label = new StringBuilder("Toggle Keybind: ");
         if (config.keybindControl) label.append("Ctrl+");
         if (config.keybindAlt) label.append("Alt+");
@@ -69,16 +69,16 @@ public class InvisibleItemFramesConfigScreen extends Screen {
             int keyCode = event.key();
             // Ignore the modifier keys themselves as the base key; a plain
             // Escape cancels the capture without changing the binding.
-            if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            if (keyCode == InputConstants.KEY_ESCAPE) {
                 keybindButton.setMessage(keybindText());
                 return true;
             }
-            boolean isModifierKey = keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_ALT
-                    || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_ALT
-                    || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_CONTROL
-                    || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_CONTROL
-                    || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT
-                    || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT;
+            boolean isModifierKey = keyCode == InputConstants.KEY_LALT
+                    || keyCode == InputConstants.KEY_RALT
+                    || keyCode == InputConstants.KEY_LCONTROL
+                    || keyCode == InputConstants.KEY_RCONTROL
+                    || keyCode == InputConstants.KEY_LSHIFT
+                    || keyCode == InputConstants.KEY_RSHIFT;
             if (!isModifierKey) {
                 InvisibleItemFramesConfig.setKeybind(keyCode, false, false, false);
             }

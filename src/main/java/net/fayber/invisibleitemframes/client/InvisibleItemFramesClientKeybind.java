@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.fayber.invisibleitemframes.InvisibleItemFramesConfig;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 // Client-only, real-time check of the configurable toggle keybind (default
 // Left Alt, no extra modifiers). Only ever called from client-side branches,
@@ -21,7 +20,7 @@ public final class InvisibleItemFramesClientKeybind {
             return false;
         }
         Window window = Minecraft.getInstance().getWindow();
-        if (!InputConstants.isKeyDown(window, config.keybindKeyCode)) {
+        if (!InputConstants.isKeyDown(config.keybindKeyCode)) {
             return false;
         }
         if (config.keybindAlt && !isAltDown(window)) {
@@ -37,17 +36,17 @@ public final class InvisibleItemFramesClientKeybind {
     }
 
     private static boolean isAltDown(Window window) {
-        return InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_ALT)
-                || InputConstants.isKeyDown(window, GLFW.GLFW_KEY_RIGHT_ALT);
+        return InputConstants.isKeyDown(InputConstants.KEY_LALT)
+                || InputConstants.isKeyDown(InputConstants.KEY_RALT);
     }
 
     private static boolean isControlDown(Window window) {
-        return InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_CONTROL)
-                || InputConstants.isKeyDown(window, GLFW.GLFW_KEY_RIGHT_CONTROL);
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+                || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
     private static boolean isShiftDown(Window window) {
-        return InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT)
-                || InputConstants.isKeyDown(window, GLFW.GLFW_KEY_RIGHT_SHIFT);
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+                || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 }

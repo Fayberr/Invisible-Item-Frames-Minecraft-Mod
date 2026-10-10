@@ -45,7 +45,7 @@ public final class InvisibleItemFramesConfig {
     // (no mouse buttons - the gesture already involves the right mouse
     // button, so a second mouse button would be awkward to hold together).
     public boolean swapKeybindAndSneakRoles = false;
-    public int keybindKeyCode = 342; // GLFW_KEY_LEFT_ALT
+    public int keybindKeyCode = 226; // SDL scancode LALT (InputConstants.KEY_LALT); 26.3 replaced GLFW codes
     public boolean keybindAlt = false;
     public boolean keybindControl = false;
     public boolean keybindShift = false;
@@ -82,10 +82,45 @@ public final class InvisibleItemFramesConfig {
         if (raw.require_empty_hand_for_toggle != null) c.requireEmptyHandForToggle = raw.require_empty_hand_for_toggle;
         if (raw.require_empty_hand_for_interaction != null) c.requireEmptyHandForInteraction = raw.require_empty_hand_for_interaction;
         if (raw.swap_keybind_and_sneak_roles != null) c.swapKeybindAndSneakRoles = raw.swap_keybind_and_sneak_roles;
-        if (raw.keybind_key_code != null) c.keybindKeyCode = raw.keybind_key_code;
+        if (raw.keybind_key_code != null) {
+            // Configs written before 26.3 hold GLFW key codes; 26.3 uses SDL scancodes.
+            // A missing keybind_key_scheme marks a legacy file, so convert once.
+            c.keybindKeyCode = raw.keybind_key_scheme != null && raw.keybind_key_scheme >= KEY_SCHEME_SDL
+                    ? raw.keybind_key_code
+                    : legacyGlfwToSdl(raw.keybind_key_code);
+        }
         if (raw.keybind_alt != null) c.keybindAlt = raw.keybind_alt;
         if (raw.keybind_control != null) c.keybindControl = raw.keybind_control;
         if (raw.keybind_shift != null) c.keybindShift = raw.keybind_shift;
+    }
+
+    // Marker for the key code numbering stored in the file.
+    private static final int KEY_SCHEME_SDL = 2;
+
+    // Converts a pre-26.3 GLFW key code to the SDL scancode used by 26.3, for the keys a
+    // player can plausibly have bound. Unknown codes fall back to the default (Left Alt).
+    static int legacyGlfwToSdl(int glfw) {
+        if (glfw >= 65 && glfw <= 90) return 4 + (glfw - 65);        // A-Z
+        if (glfw >= 49 && glfw <= 57) return 30 + (glfw - 49);       // 1-9
+        if (glfw == 48) return 39;                                   // 0
+        if (glfw >= 290 && glfw <= 301) return 58 + (glfw - 290);    // F1-F12
+        switch (glfw) {
+            case 32: return 44;   // space
+            case 258: return 43;  // tab
+            case 262: return 79;  // right
+            case 263: return 80;  // left
+            case 264: return 81;  // down
+            case 265: return 82;  // up
+            case 340: return 225; // left shift
+            case 341: return 224; // left control
+            case 342: return 226; // left alt
+            case 343: return 227; // left super
+            case 344: return 229; // right shift
+            case 345: return 228; // right control
+            case 346: return 230; // right alt
+            case 347: return 231; // right super
+            default: return 226;
+        }
     }
 
     public static void save() {
@@ -102,6 +137,7 @@ public final class InvisibleItemFramesConfig {
         raw.require_empty_hand_for_interaction = INSTANCE.requireEmptyHandForInteraction;
         raw.swap_keybind_and_sneak_roles = INSTANCE.swapKeybindAndSneakRoles;
         raw.keybind_key_code = INSTANCE.keybindKeyCode;
+        raw.keybind_key_scheme = KEY_SCHEME_SDL;
         raw.keybind_alt = INSTANCE.keybindAlt;
         raw.keybind_control = INSTANCE.keybindControl;
         raw.keybind_shift = INSTANCE.keybindShift;
@@ -209,6 +245,7 @@ public final class InvisibleItemFramesConfig {
         Boolean require_empty_hand_for_interaction;
         Boolean swap_keybind_and_sneak_roles;
         Integer keybind_key_code;
+        Integer keybind_key_scheme;
         Boolean keybind_alt;
         Boolean keybind_control;
         Boolean keybind_shift;
